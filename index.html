@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIA MAYFAIR | Private Aesthetic &amp; Skin Clinic • London W1</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b1a18'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='32' fill='%23e8dfd1'%3EA%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Noto+Sans+Georgian:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #faf9f6;
+      color: #1b1a18;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Georgian', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ნავიგაცია */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 7%;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e6e2da;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      color: #1b1a18;
+      text-transform: uppercase;
+    }
+    .brand span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #827b70;
+      margin-left: 10px;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #1b1a18;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: opacity 0.25s ease;
+    }
+    nav a:hover {
+      opacity: 0.55;
+    }
+    .lang-switch {
+      display: flex;
+      border: 1px solid #cdc7bc;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #827b70;
+      padding: 5px 11px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active {
+      background: #1b1a18;
+      color: #faf9f6;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 7%;
+    }
+
+    /* მთავარი სექცია */
+    .hero {
+      padding: 95px 0 85px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #827b70;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px;
+      line-height: 1.1;
+      font-weight: 400;
+      color: #1b1a18;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: #6b6256;
+    }
+    .hero p {
+      font-size: 16px;
+      color: #545049;
+      max-width: 500px;
+      margin-bottom: 38px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-dark {
+      background: #1b1a18;
+      color: #faf9f6;
+      border: 1px solid #1b1a18;
+      padding: 14px 32px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-dark:hover {
+      background: transparent;
+      color: #1b1a18;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #1b1a18;
+      border: 1px solid #bfb8ac;
+      padding: 14px 28px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      border-color: #1b1a18;
+    }
+
+    /* მინიმალისტური ესთეტიკური ილუსტრაცია */
+    .clinical-frame {
+      background: #f2efe9;
+      border: 1px solid #e0dbd1;
+      padding: 36px;
+      text-align: center;
+    }
+    .frame-note {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e0dbd1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #827b70;
+    }
+
+    section {
+      padding: 90px 0;
+      border-top: 1px solid #e6e2da;
+    }
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 44px;
+    }
+
+    /* კანის დიაგნოსტიკის ქვიზი */
+    .diagnostic-box {
+      background: #f2efe9;
+      border: 1px solid #e0dbd1;
+      padding: 46px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .goal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .goal-btn {
+      background: #faf9f6;
+      border: 1px solid #d5cfc3;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .goal-btn strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #1b1a18;
+      margin-bottom: 2px;
+    }
+    .goal-btn span {
+      font-size: 12px;
+      color: #787166;
+    }
+    .goal-btn.active {
+      background: #1b1a18;
+      border-color: #1b1a18;
+    }
+    .goal-btn.active strong {
+      color: #faf9f6;
+    }
+    .goal-btn.active span {
+      color: #bfb8ac;
+    }
+
+    .protocol-card {
+      background: #fdfcfa;
+      border: 1px solid #e0dbd1;
+      padding: 36px;
+    }
+    .protocol-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 500;
+      margin: 8px 0 12px;
+    }
+    .protocol-card p {
+      font-size: 14px;
+      color: #545049;
+      margin-bottom: 20px;
+    }
+    .protocol-meta {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #ebe7df;
+      padding-top: 14px;
+      margin-bottom: 22px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* პროცედურების მენიუ */
+    .treatments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 30px;
+    }
+    .treat-card {
+      background: #fdfcfa;
+      border: 1px solid #e6e2da;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .treat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(27, 26, 24, 0.05);
+    }
+    .treat-dur {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #827b70;
+      margin-bottom: 8px;
+    }
+    .treat-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .treat-card p {
+      font-size: 14px;
+      color: #5c574f;
+      margin-bottom: 22px;
+    }
+    .treat-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #eeeae2;
+      padding-top: 16px;
+    }
+    .treat-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .select-treat-btn {
+      background: transparent;
+      border: 1px solid #1b1a18;
+      color: #1b1a18;
+      padding: 8px 16px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .select-treat-btn:hover {
+      background: #1b1a18;
+      color: #faf9f6;
+    }
+
+    /* ონლაინ ჩაწერა და საათის არჩევა */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 50px;
+      align-items: start;
+    }
+    .clinic-info p {
+      font-size: 15px;
+      color: #545049;
+      margin-bottom: 24px;
+    }
+    .info-line {
+      padding: 14px 0;
+      border-top: 1px solid #e6e2da;
+      font-size: 14px;
+    }
+    .info-line strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #827b70;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .booking-form {
+      background: #fdfcfa;
+      border: 1px solid #e6e2da;
+      padding: 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .booking-form input, .booking-form select {
+      width: 100%;
+      padding: 13px 15px;
+      background: #faf9f6;
+      border: 1px solid #d5cfc3;
+      color: #1b1a18;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Georgian', sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+    .slots-label {
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #787166;
+      font-weight: 500;
+    }
+    .time-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .slot-btn {
+      background: #faf9f6;
+      border: 1px solid #d5cfc3;
+      padding: 10px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .slot-btn.active {
+      background: #1b1a18;
+      color: #faf9f6;
+      border-color: #1b1a18;
+    }
+    .booking-confirmation {
+      font-size: 13px;
+      color: #1b1a18;
+      background: #f2efe9;
+      padding: 14px;
+      border-left: 2px solid #1b1a18;
+      display: none;
+    }
+
+    footer {
+      padding: 42px 7%;
+      border-top: 1px solid #e6e2da;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      color: #827b70;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .diagnostic-box, .booking-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 { font-size: 42px; }
+      .time-slots { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">AURELIA <span>MAYFAIR • LONDON W1</span></div>
+    <div class="nav-right">
+      <nav>
+        <a href="#diagnostic" id="nav-diag">Skin Diagnostic</a>
+        <a href="#treatments" id="nav-treat">Treatments</a>
+        <a href="#book" id="nav-book">Appointments</a>
+      </nav>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-en" onclick="setClinicLang('en')">EN</button>
+        <button class="lang-btn" id="btn-ka" onclick="setClinicLang('ka')">KA</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- HERO -->
+    <section class="hero" style="border-top:none;">
+      <div>
+        <div class="eyebrow" id="hero-eye">CQC Registered Medical Aesthetics • Harley Street &amp; Mayfair</div>
+        <h1 id="hero-title">Regenerative Science <em>&amp; Quiet Radiance</em></h1>
+        <p id="hero-desc">Bespoke cellular skin therapies, non-invasive facial sculpting, and doctor-led regenerative protocols tailored to your skin’s natural architecture.</p>
+        <div class="hero-actions">
+          <a href="#book" class="btn-dark" id="hero-btn1">Book Consultation</a>
+          <a href="#diagnostic" class="btn-outline" id="hero-btn2">Skin Diagnostic</a>
+        </div>
+      </div>
+
+      <!-- მინიმალისტური სამედიცინო-ესთეტიკური გეომეტრიის SVG -->
+      <div class="clinical-frame">
+        <svg viewBox="0 0 320 260" width="260" fill="none">
+          <circle cx="160" cy="130" r="102" stroke="#1b1a18" stroke-width="1"/>
+          <circle cx="160" cy="130" r="76" stroke="#b5ada0" stroke-width="0.8" stroke-dasharray="3 4"/>
+          <ellipse cx="160" cy="130" rx="44" ry="72" stroke="#1b1a18" stroke-width="1.1"/>
+          <path d="M126 118 Q142 110 154 118" stroke="#1b1a18" stroke-width="1"/>
+          <path d="M166 118 Q178 110 194 118" stroke="#1b1a18" stroke-width="1"/>
+          <path d="M148 156 Q160 164 172 156" stroke="#1b1a18" stroke-width="1"/>
+          <line x1="40" y1="130" x2="280" y2="130" stroke="#cdc7bc" stroke-width="0.7"/>
+          <line x1="160" y1="15" x2="160" y2="245" stroke="#cdc7bc" stroke-width="0.7"/>
+        </svg>
+        <div class="frame-note">
+          <span>Facial Harmony Mapping</span>
+          <span>Protocol 01 • W1G</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- კანის დიაგნოსტიკის ქვიზი -->
+    <section id="diagnostic">
+      <div class="eyebrow" id="diag-eye">Personalised Clinical Guidance</div>
+      <h2 class="sec-title" id="diag-title">Bespoke Skin Diagnostic</h2>
+
+      <div class="diagnostic-box">
+        <div class="goal-list">
+          <button class="goal-btn active" onclick="selectGoal(0, this)">
+            <strong id="g0-t">01. Deep Hydration &amp; Glass-Skin Barrier</strong>
+            <span id="g0-s">For dehydrated, stressed, or city-fatigued skin</span>
+          </button>
+          <button class="goal-btn" onclick="selectGoal(1, this)">
+            <strong id="g1-t">02. Architectural Lifting &amp; Contour</strong>
+            <span id="g1-s">For loss of firmness and jawline definition</span>
+          </button>
+          <button class="goal-btn" onclick="selectGoal(2, this)">
+            <strong id="g2-t">03. Cellular Renewal &amp; Luminosity</strong>
+            <span id="g2-s">For uneven tone, fine lines, and dullness</span>
+          </button>
+        </div>
+
+        <div class="protocol-card">
+          <div class="eyebrow" style="margin-bottom:4px;" id="rec-eye">Recommended Clinic Protocol</div>
+          <h3 id="recTitle">Exosome &amp; Hyaluronic Infusion</h3>
+          <p id="recDesc">A restorative multi-layer dermal infusion combining pure bio-fermented hyaluronic acid with regenerative exosomes and LED phototherapy.</p>
+          <div class="protocol-meta">
+            <span id="recDur">Duration: 60 Mins</span>
+            <span id="recPrice">£340</span>
+          </div>
+          <button class="btn-dark" style="width:100%;" onclick="bookRecommended()" id="recCta">Select This Protocol ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- პროცედურების მენიუ -->
+    <section id="treatments">
+      <div class="eyebrow" id="treat-eye">Clinical Menu</div>
+      <h2 class="sec-title" id="treat-title">Signature Treatments</h2>
+      <div class="treatments-grid" id="treatmentsGrid"></div>
+    </section>
+
+    <!-- ონლაინ ჩაწერა -->
+    <section id="book">
+      <div class="eyebrow" id="book-eye">Private Schedule</div>
+      <h2 class="sec-title" id="book-title">Reserve an Appointment</h2>
+
+      <div class="booking-grid">
+        <div class="clinic-info">
+          <p id="book-desc">Every visit begins with a 3D VISIA skin analysis and unhurried consultation with our medical director to ensure subtle, natural results.</p>
+          <div class="info-line">
+            <strong id="inf-loc-lbl">Mayfair Clinic</strong>
+            28 Harley Street, Marylebone, London W1G 9PR
+          </div>
+          <div class="info-line">
+            <strong id="inf-hrs-lbl">Clinic Hours</strong>
+            Monday – Saturday: 09:30 – 19:30
+          </div>
+          <div class="info-line">
+            <strong id="inf-tel-lbl">Concierge Desk</strong>
+            +44 (0) 20 7946 0821
+          </div>
+        </div>
+
+        <div class="booking-form">
+          <input type="text" id="patName" placeholder="Patient Full Name...">
+          <input type="text" id="patPhone" placeholder="Mobile Number (+44...) or Email...">
+          <select id="treatSelect">
+            <option value="Exosome & Hyaluronic Infusion (£340)">Exosome &amp; Hyaluronic Infusion — £340</option>
+            <option value="Sculptural Buccal & RF Lift (£420)">Sculptural Buccal &amp; RF Lift — £420</option>
+            <option value="Polynucleotide Cellular Eyes (£390)">Polynucleotide Cellular Eyes — £390</option>
+            <option value="3D VISIA Diagnostic Consultation (£120)">3D VISIA Diagnostic Consultation — £120</option>
+          </select>
+          <input type="date" id="apptDate">
+          <span class="slots-label" id="slotsLbl">Select Preferred Time Slot</span>
+          <div class="time-slots">
+            <button type="button" class="slot-btn active" onclick="pickSlot('10:30', this)">10:30</button>
+            <button type="button" class="slot-btn" onclick="pickSlot('12:15', this)">12:15</button>
+            <button type="button" class="slot-btn" onclick="pickSlot('14:30', this)">14:30</button>
+            <button type="button" class="slot-btn" onclick="pickSlot('16:45', this)">16:45</button>
+          </div>
+          <button class="btn-dark" onclick="confirmBooking()" id="bookSubmitBtn">Confirm Appointment</button>
+          <div class="booking-confirmation" id="bookingConf"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>© 2026 AURELIA AESTHETICS LONDON LTD • HARLEY STREET W1</span>
+    <span id="foot-right">CQC REGISTERED MEDICAL CLINIC</span>
+  </footer>
+
+  <script>
+    let lang = 'en';
+    let selectedSlot = '10:30';
+    let activeGoalIdx = 0;
+
+    // დღევანდელი თარიღის დაყენება
+    document.getElementById('apptDate').valueAsDate = new Date();
+
+    const goalsData = [
+      {
+        enT: 'Exosome & Hyaluronic Infusion',
+        kaT: 'ეგზოსომებისა და ჰიალურონის ინფუზია',
+        enD: 'A restorative multi-layer dermal infusion combining pure bio-fermented hyaluronic acid with regenerative exosomes and LED phototherapy.',
+        kaD: 'ღრმა აღმდგენი პროცედურა სუფთა ბიო-ფერმენტირებული ჰიალურონის მჟავით, ეგზოსომებითა და LED ფოტოთერაპიით.',
+        durEn: 'Duration: 60 Mins',
+        durKa: 'ხანგრძლივობა: 60 წთ',
+        price: '£340',
+        optVal: 'Exosome & Hyaluronic Infusion (£340)'
+      },
+      {
+        enT: 'Sculptural Buccal & RF Lift',
+        kaT: 'სკულპტურული ბუკალური და RF ლიფტინგი',
+        enD: 'Deep myofascial intra-oral sculpting paired with radiofrequency collagen stimulation for immediate cheekbone and jawline definition.',
+        kaD: 'ღრმა მიოფასციური მასაჟი და რადიოსიხშირული კოლაგენის სტიმულაცია სახის ოვალის მკაფიო კონტურისთვის.',
+        durEn: 'Duration: 75 Mins',
+        durKa: 'ხანგრძლივობა: 75 წთ',
+        price: '£420',
+        optVal: 'Sculptural Buccal & RF Lift (£420)'
+      },
+      {
+        enT: 'Polynucleotide Cellular Renewal',
+        kaT: 'პოლინუკლეოტიდური უჯრედული განახლება',
+        enD: 'Bio-stimulating salmon-DNA polynucleotides designed to accelerate tissue repair, refine texture, and restore luminous clarity.',
+        kaD: 'ბიომასტიმულირებელი პოლინუკლეოტიდები კანის სტრუქტურის აღდგენისა და ბუნებრივი ბზინვარების დასაბრუნებლად.',
+        durEn: 'Duration: 50 Mins',
+        durKa: 'ხანგრძლივობა: 50 წთ',
+        price: '£390',
+        optVal: 'Polynucleotide Cellular Eyes (£390)'
+      }
+    ];
+
+    const treatmentsList = [
+      {
+        durEn: '60 MINS • HYDRATION',
+        durKa: '60 წთ • დატენიანება',
+        enT: 'Exosome & Hyaluronic Infusion',
+        kaT: 'ეგზოსომებისა და ჰიალურონის ინფუზია',
+        enD: 'Cellular hydration and barrier recovery using medical-grade exosomes and dermal oxygen.',
+        kaD: 'უჯრედული დატენიანება და ბარიერის აღდგენა სამედიცინო ეგზოსომებითა და ჟანგბადით.',
+        price: '£340',
+        optVal: 'Exosome & Hyaluronic Infusion (£340)'
+      },
+      {
+        durEn: '75 MINS • CONTOUR',
+        durKa: '75 წთ • ლიფტინგი',
+        enT: 'Sculptural Buccal & RF Lift',
+        kaT: 'სკულპტურული ბუკალური და RF ლიფტინგი',
+        enD: 'Non-invasive architectural lifting combining buccal massage and thermal collagen remodelling.',
+        kaD: 'არაინვაზიური ლიფტინგი ბუკალური მასაჟითა და კოლაგენის რემოდელირებით.',
+        price: '£420',
+        optVal: 'Sculptural Buccal & RF Lift (£420)'
+      },
+      {
+        durEn: '50 MINS • REGENERATION',
+        durKa: '50 წთ • რეგენერაცია',
+        enT: 'Polynucleotide Cellular Eyes',
+        kaT: 'პოლინუკლეოტიდური თვალის ზონის თერაპია',
+        enD: 'Targeted regenerative bio-revitalisation for delicate periorbital skin elasticity and brightness.',
+        kaD: 'მიზნობრივი რეგენერაციული ბიორევიტალიზაცია თვალის გარშემო ნაზი კანის ელასტიურობისთვის.',
+        price: '£390',
+        optVal: 'Polynucleotide Cellular Eyes (£390)'
+      }
+    ];
+
+    function renderTreatments() {
+      const grid = document.getElementById('treatmentsGrid');
+      grid.innerHTML = treatmentsList.map(t => `
+        <div class="treat-card">
+          <div>
+            <div class="treat-dur">${lang === 'en' ? t.durEn : t.durKa}</div>
+            <h3>${lang === 'en' ? t.enT : t.kaT}</h3>
+            <p>${lang === 'en' ? t.enD : t.kaD}</p>
+          </div>
+          <div class="treat-bottom">
+            <span class="treat-price">${t.price}</span>
+            <button class="select-treat-btn" onclick="jumpToBook('${t.optVal}')">${lang === 'en' ? 'Reserve' : 'ჩაწერა'}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectGoal(idx, btn) {
+      activeGoalIdx = idx;
+      document.querySelectorAll('.goal-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateProtocolUI();
+    }
+
+    function updateProtocolUI() {
+      const g = goalsData[activeGoalIdx];
+      document.getElementById('recTitle').innerText = lang === 'en' ? g.enT : g.kaT;
+      document.getElementById('recDesc').innerText = lang === 'en' ? g.enD : g.kaD;
+      document.getElementById('recDur').innerText = lang === 'en' ? g.durEn : g.durKa;
+      document.getElementById('recPrice').innerText = g.price;
+    }
+
+    function bookRecommended() {
+      const g = goalsData[activeGoalIdx];
+      jumpToBook(g.optVal);
+    }
+
+    function jumpToBook(optVal) {
+      document.getElementById('treatSelect').value = optVal;
+      document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function pickSlot(time, btn) {
+      selectedSlot = time;
+      document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function confirmBooking() {
+      const name = document.getElementById('patName').value.trim();
+      const phone = document.getElementById('patPhone').value.trim();
+      const treat = document.getElementById('treatSelect').value;
+      const date = document.getElementById('apptDate').value;
+      const box = document.getElementById('bookingConf');
+
+      box.style.display = 'block';
+      if (!name || !phone) {
+        box.innerText = lang === 'en'
+          ? 'Please provide your full name and contact details to confirm your slot.'
+          : 'გთხოვთ მიუთითოთ სახელი და საკონტაქტო ნომერი ვიზიტის დასადასტურებლად.';
+        return;
+      }
+
+      box.innerHTML = lang === 'en'
+        ? `<strong>Appointment Reserved:</strong> ${name} — ${treat} on <strong>${date}</strong> at <strong>${selectedSlot}</strong>. Confirmation sent to ${phone}.`
+        : `<strong>ვიზიტი დაჯავშნილია:</strong> ${name} — ${treat}, თარიღი: <strong>${date}</strong>, დრო: <strong>${selectedSlot}</strong>.`;
+    }
+
+    function setClinicLang(l) {
+      lang = l;
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+      document.getElementById('btn-ka').classList.toggle('active', l === 'ka');
+      document.getElementById('bookingConf').style.display = 'none';
+
+      if (l === 'en') {
+        document.getElementById('nav-diag').innerText = 'Skin Diagnostic';
+        document.getElementById('nav-treat').innerText = 'Treatments';
+        document.getElementById('nav-book').innerText = 'Appointments';
+        document.getElementById('hero-title').innerHTML = 'Regenerative Science <em>&amp; Quiet Radiance</em>';
+        document.getElementById('hero-desc').innerText = 'Bespoke cellular skin therapies, non-invasive facial sculpting, and doctor-led regenerative protocols tailored to your skin’s natural architecture.';
+        document.getElementById('hero-btn1').innerText = 'Book Consultation';
+        document.getElementById('hero-btn2').innerText = 'Skin Diagnostic';
+        document.getElementById('diag-title').innerText = 'Bespoke Skin Diagnostic';
+        document.getElementById('g0-t').innerText = '01. Deep Hydration & Glass-Skin Barrier';
+        document.getElementById('g0-s').innerText = 'For dehydrated, stressed, or city-fatigued skin';
+        document.getElementById('g1-t').innerText = '02. Architectural Lifting & Contour';
+        document.getElementById('g1-s').innerText = 'For loss of firmness and jawline definition';
+        document.getElementById('g2-t').innerText = '03. Cellular Renewal & Luminosity';
+        document.getElementById('g2-s').innerText = 'For uneven tone, fine lines, and dullness';
+        document.getElementById('rec-eye').innerText = 'Recommended Clinic Protocol';
+        document.getElementById('recCta').innerText = 'Select This Protocol ↗';
+        document.getElementById('treat-title').innerText = 'Signature Treatments';
+        document.getElementById('book-title').innerText = 'Reserve an Appointment';
+        document.getElementById('book-desc').innerText = 'Every visit begins with a 3D VISIA skin analysis and unhurried consultation with our medical director to ensure subtle, natural results.';
+        document.getElementById('patName').placeholder = 'Patient Full Name...';
+        document.getElementById('patPhone').placeholder = 'Mobile Number (+44...) or Email...';
+        document.getElementById('slotsLbl').innerText = 'Select Preferred Time Slot';
+        document.getElementById('bookSubmitBtn').innerText = 'Confirm Appointment';
+      } else {
+        document.getElementById('nav-diag').innerText = 'დიაგნოსტიკა';
+        document.getElementById('nav-treat').innerText = 'პროცედურები';
+        document.getElementById('nav-book').innerText = 'ჩაწერა';
+        document.getElementById('hero-title').innerHTML = 'რეგენერაციული მეცნიერება <em>და ბუნებრივი სინათლე</em>';
+        document.getElementById('hero-desc').innerText = 'ინდივიდუალური უჯრედული თერაპია, არაინვაზიური სკულპტურული ლიფტინგი და ექიმის მიერ შერჩეული პროტოკოლები ლონდონის ცენტრში.';
+        document.getElementById('hero-btn1').innerText = 'კონსულტაციაზე ჩაწერა';
+        document.getElementById('hero-btn2').innerText = 'კანის დიაგნოსტიკა';
+        document.getElementById('diag-title').innerText = 'კანის ინდივიდუალური დიაგნოსტიკა';
+        document.getElementById('g0-t').innerText = '01. ღრმა დატენიანება და ბარიერის აღდგენა';
+        document.getElementById('g0-s').innerText = 'გამომშრალი და სტრესული კანისთვის';
+        document.getElementById('g1-t').innerText = '02. არქიტექტურული ლიფტინგი და კონტური';
+        document.getElementById('g1-s').innerText = 'სიმკვრივისა და ოვალის გასაუმჯობესებლად';
+        document.getElementById('g2-t').innerText = '03. უჯრედული განახლება და ბზინვარება';
+        document.getElementById('g2-s').innerText = 'ერთგვაროვანი ტონისა და სიგლუვისთვის';
+        document.getElementById('rec-eye').innerText = 'რეკომენდებული პროტოკოლი';
+        document.getElementById('recCta').innerText = 'პროტოკოლის არჩევა ↗';
+        document.getElementById('treat-title').innerText = 'საავტორო პროცედურები';
+        document.getElementById('book-title').innerText = 'ვიზიტის დაჯავშნა';
+        document.getElementById('book-desc').innerText = 'ყოველი ვიზიტი იწყება 3D VISIA კანის ანალიზითა და დეტალური კონსულტაციით ბუნებრივი, დახვეწილი შედეგის მისაღებად.';
+        document.getElementById('patName').placeholder = 'პაციენტის სახელი და გვარი...';
+        document.getElementById('patPhone').placeholder = 'მობილური (+44...) ან ელფოსტა...';
+        document.getElementById('slotsLbl').innerText = 'აირჩიეთ სასურველი დრო';
+        document.getElementById('bookSubmitBtn').innerText = 'ვიზიტის დადასტურება';
+      }
+
+      renderTreatments();
+      updateProtocolUI();
+    }
+
+    renderTreatments();
+    updateProtocolUI();
+  </script>
+
+</body>
+</html>
